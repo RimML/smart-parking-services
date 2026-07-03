@@ -50,6 +50,12 @@ app.use('/api/parking',      parkingRoutes);
 app.use('/api/subscriptions', subscriptionRoutes);
 app.use('/api/reservations', reservationRoutes);
 
+// Ajouter après ses routes existantes
+const serviceRoutes        = require('./src/services-module/routes/serviceRoutes');
+const serviceBookingRoutes = require('./src/services-module/routes/serviceBookingRoutes');
+
+app.use('/api/services',         serviceRoutes);
+app.use('/api/service-bookings', serviceBookingRoutes);
 // ==================== MOCK EMAILS ====================
 const MockEmail = require('./src/models/MockEmail');
 
